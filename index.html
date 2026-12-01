@@ -1043,7 +1043,8 @@ body::before { background: #000; }
       s.src = 'https://d.10jqka.com.cn/' + (/^v\d\//.test(path) ? path : 'v4/line/' + path) + '?_=' + Date.now();
       document.head.appendChild(s);
     });
-    const p = (thsChain[cbName] || Promise.resolve()).then(run, run);
+    const load = () => run().catch(() => new Promise(resolve => setTimeout(resolve, 400)).then(run));
+    const p = (thsChain[cbName] || Promise.resolve()).then(load);
     thsChain[cbName] = p.catch(() => {});
     return p;
   }
@@ -1094,7 +1095,7 @@ body::before { background: #000; }
       };
       s.onerror = () => { done(); reject(new Error('加载失败')); };
       s.referrerPolicy = 'no-referrer';
-      s.src = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=' + v + '&param=' + sym + ',day,,,' + Math.min(lmt, 800) + ',qfq&r=' + Math.random();
+      s.src = 'https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?_var=' + v + '&param=' + sym + ',day,,,' + Math.min(lmt, 800) + ',qfq&r=' + Math.random();
       document.head.appendChild(s);
     });
   }
